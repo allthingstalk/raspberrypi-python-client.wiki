@@ -1,0 +1,48 @@
+This module represents the cloud platform. 
+
+It provides function that enable you to create assets and send values to the IOT platform. Values coming in from the IOT platform to your device can be processed through the callback function.
+
+## globals
+1. CientId: the account id. This identifies you as the owner of the device.
+2. DeviceId: the id of the device that you have manually created on the IOT platform.
+3. ClientKey: the key that accompanies your account. It is used as a security token for http calls.
+4. on_message: the callback function that will be called whenever data is sent from the IOT platform to one of the assets on your device.
+
+## functions
+`def connect(httpServer="beta.smartliving.io"):`
+
+connect with the http server. This should be the firs call you do before creating any assets.
+
+_parameters:_
+
+1. httpServer: (string) optional, the name of the http server to connect to.
+
+`def addAsset(id, name, description, isActuator, assetType):`
+
+create or update the specified asset. Call this function after calling 'Connect' for each asset that you want to use.
+
+_parameters:_
+
+1. id: (string) the local id of the asset. For instance '1', or '2'. Each asset should have a unique id within your script.
+2. name: (string) the name that the asset should have. This is a free form string.
+3. description: (string) a possible description of the asset.
+4. isActuator: (bool) _True_ if it is possible to send values from the IOT platform to the asset. Use _False_ if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
+5. type: (string) The value type that the asset works with. Possible values can be: 'int', 'double', 'bool', 'dateTime', 'timeStamp', 'string'
+
+`def subscribe(mqttServer = "broker.smartliving.io", port = 1883):`
+
+Sets up everything for the pub-sub client: create the connection, provide the credentials and register for any possible incoming data.
+
+_parameters:_
+
+1. mqttServer : (string) Optional, the name of the server to connect to.
+2. port: (int) Optional, the port number of the server to connect to.
+
+`def send(value, assetId):`
+
+send a data value to the cloud server for the asset with the specified id as provided by the IOT platform.
+
+_parameters:_
+
+1. value: (string) the value to send in the form of a string. So a boolean is sent as 'true' or 'false', an integer can be sent as '1' and a fload as '1.1'.
+2. assetId: (string) the id of the asset to send the value to. This is the local id that you used while creating/updating the asset through the function 'AddAsset' Ex: '1'.
