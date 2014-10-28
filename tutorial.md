@@ -1,0 +1,2 @@
+# Tutoral
+This page contains a tutorial that explains all the steps required to hook up your python script to the IOT platform. It explains all the functionality available in the libraries together with some sample code.  Each topic also lists the API versions that are able to perform the described functionality.
