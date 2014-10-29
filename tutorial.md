@@ -2,7 +2,7 @@
 This page contains a complete dissection of the included template script to inform you on all the steps required to hook up your own python script to the IOT platform. It explains all the functionality available in the libraries together with some sample code.
 
 ## what's not included
-This tutorial doesn't include anything about how you should set up your pins. This can be different, depending on the technique that you selected: a grove shield or not.  For more information on how to do this, go to the how to about [modifying the included template script](Modify-the-template-script).
+This tutorial doesn't include anything about how you should set up your pins. This can be different, depending on the technique that you selected: a grove shield or not.  For more information about this procedure, go to the how-to about [modifying the included template script](Modify-the-template-script).
 
 ## Setting up the connection
 Lets start with setting up the connection with the IOT platform. Here are the relevant bits of code:
