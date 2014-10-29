@@ -42,7 +42,7 @@ Parameters for AddAsset are:
 
 1. the local id of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
 2. the name of the asset. This is a string.
-3. a description for the asset.
+3. a description for the asset, also a string.
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
 5. the type of the value that the asset produces/accepts. This can be: int, float, bool, string, DateTime (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), TimeSpan (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)
 
