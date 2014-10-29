@@ -16,9 +16,10 @@ By convention, a number is used for the id, but as the value is a string, it's a
 For the grove shield, no matter if it's an actuator or sensor, we will also have to set up the pin correctly. You can do this like so:
 
 ```python
-actuator2Pin = 4
+actuator2Pin = 1
 grovepi.pinMode(actuator2Pin ,"OUTPUT")
 ```
+This uses analog pin nr 1. Of course, you are free to choose whichever pin you want.
 
 ## add the actuator to the IOT platform
 
