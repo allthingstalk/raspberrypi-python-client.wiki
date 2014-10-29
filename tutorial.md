@@ -49,3 +49,44 @@ Parameters for AddAsset are:
 Be careful: if you manually change the name, description or type information on the website, calling this function will overwrite these manual changes. So it's best to update this information from within your script if you decide to dynamically manage the assets.
 
 I've re-included the 'connect' and 'subscribe' function calls in this snippet because all your assets should be created between these 2 statements. Once 'subscribe' has been called, you can no longer add any assets.
+
+## Using assets
+### Send data
+
+```python
+#main loop: run as long as the device is turned on
+while True:
+    if grovepi.digitalRead(sensorPin) == 1:
+        if sensorPrev == False:
+            print(sensorName + " activated")
+            IOT.send("true", sensorId)
+            sensorPrev = True
+    elif sensorPrev == True:
+        print(sensorName + " deactivated")
+        IOT.send("false", sensorId)
+        sensorPrev = False
+    sleep(.3)
+```
+This is a very basic code example for the main body of the script. It will periodically (every 0.3 seconds) read a digital value from the input pin and send it to the IOT platform.  The main loop waits for 0.3 seconds before sending a new value so that we don't flood the system with too many values. 
+
+'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the Id of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, primarily because the platform always expects a string, no matter what the actual data type is and this way.
+
+### receive data
+
+```python
+#callback: handles values sent from the cloudapp to the device
+def on_message(id, value):
+    if id.endswith(actuatorId) == True:
+        value = value.lower()                        	#make certain that the value is in lower case, for 'True' vs 'true'
+        if value == "true":
+            grovepi.digitalWrite(actuatorPin, 1)
+            IOT.send("true", actuatorId)                #provide feedback to the cloud that the operation was succesful
+        elif value == "false":
+            grovepi.digitalWrite(actuatorPin, 0)
+            IOT.send("false", actuatorId)               #provide feedback to the cloud that the operation was succesful
+        else:
+            print("unknown value: " + value)
+    else:
+        print("unknown actuator: " + id)
+IOT.on_message = on_message
+```
