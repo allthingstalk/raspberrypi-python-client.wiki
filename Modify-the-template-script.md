@@ -4,7 +4,7 @@ For this how-to, we are going to use the template script called 'ATT_RPI_Shield_
 Now lets open the script: double click on it, which should open your favorite python development environment.
 
 ## Specify your credentials
-The first thing to do is fill in your client id & key.  Find the following lines in the sketch:
+The first thing to do is fill in your client id & key.  Find the following lines in the script:
 
 ```python
 IOT.ClientId = "YourClientIdHere"
