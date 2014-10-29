@@ -1,3 +1,5 @@
+Note: this library is not yet ready for release!!
+
 This module represents the cloud platform. 
 
 It provides function that enable you to create devices, assets and send values to the IOT platform. Values coming in from the IOT platform to your device can be processed through the callback function.
