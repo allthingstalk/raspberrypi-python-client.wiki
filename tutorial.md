@@ -95,3 +95,8 @@ def on_message(id, value):
         print("unknown actuator: " + id)
 IOT.on_message = on_message
 ```
+In order to receive data from the IOT platform, we use a callback function. This has to be attached to the module by assigning a function to the global variable 'IOT.on_message' as is done in the very last line of the code snippet above.
+
+The callback function itself will check if the id of the topic ends with one of the actuator id's that your device supports. If this is the case, the value is converted into something that can be understood by the pin and is then sent to it.  In the example above, the actuator is a boolean, so we need to send either 1 or 0 to the pin. But the IOT platform will always send over a string value. To convert this to 1 or 0, the 'if' statement is used to check the content of the received value.  As it's always possible to get 'True', 'TRUE' or 'true', we first convert to value to lower case, which is easier to compare against.
+
+After the value is written to the pin, we also want to let the IOT platform know that the value was correctly processed. Which is done by calling 'IOT.send'. This step is strictly speaking not required, but it improves the functionality of your device by providing feedback. This way, you can check the current value of the actuator from anywhere.
