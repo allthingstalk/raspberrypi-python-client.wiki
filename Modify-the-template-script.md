@@ -32,5 +32,14 @@ sensorPin = 2
 actuatorPin = 4
 ```
 
+Be aware that if you change the actuator and/or sensor to an analog pin that you will also have to change the way that values are read and sent from/to the pins. This happens in the following lines of code:
+```python
+grovepi.digitalWrite(actuatorPin, 1)
+... 
+grovepi.digitalWrite(actuatorPin, 0)
+...
+if grovepi.analogRead(sensorPin) == 1:
+```
+
 ## Done
 And that's it! you are ready to run your script. Have fun...
