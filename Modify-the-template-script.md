@@ -24,8 +24,13 @@ IOT.DeviceId = "YourDeviceIdHere"
 
 ## define your sensor and actuator
 
-In the final step of this how-to we will prepare your sensor and actuator. The template sketch uses 1 sensor and 1 actuator. More details on how to change this can be found in the [tutorial](tutorial) and the how-to for [adding new actuators](add-new-actuators).  
-The template sketch uses an actuator connected to digital pin 8 and a sensor connected to analog pin 0. If you want to change this, replace the correct pin numbers in the following lines:
+In the final step of this how-to we will prepare your sensor and actuator. The template script uses 1 sensor and 1 actuator. More details on how to change this can be found in the [tutorial](tutorial) and the how-to for [adding new actuators](add-new-actuators).  
+The template script uses an actuator connected to digital pin 4 and a sensor connected to analog pin 2. If you want to change this, replace the correct pin numbers in the following lines:
+
+```python
+sensorPin = 2
+actuatorPin = 4
+```
 
 ## Done
 And that's it! you are ready to run your script. Have fun...
