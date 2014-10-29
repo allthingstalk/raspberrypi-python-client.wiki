@@ -15,7 +15,7 @@ In the first statement, we add the IOT library to the script. The module is impo
 Next up, we create a connection to the http server part of the IOT platform. If you don't specify a parameter, the 'connect' function will use the default http server, but you can pass along a string here if you want to connect to another server (which will be very rare). We call this function so that the assets can be added in the next step. See [creating assets](#creating-assets) for more info.  
 Finally, the 'subscribe' function is called to start listening for incoming commands from the IOT platform.  FYI: your device receives commands/data from the cloud through mqtt.  
 
-## define the device
+## declaring the device
 The IOT module is not able to automatically create new devices. You should manually create a new device on the makers website of the IOT platform and paste the generated id in the following code snippet.
 
 ```python
