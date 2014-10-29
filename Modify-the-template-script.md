@@ -10,10 +10,22 @@ The first thing to do is fill in your client id & key.  Find the following lines
 IOT.ClientId = "YourClientIdHere"
 IOT.ClientKey = "YourClientKeyHere"
 ```
+Fill the empty strings with the values that you found on the 'makers' version of the IOT website. These values can be found in your account details. Alternatively, these values are also depicted in the details page of every device.  
+
+[insert picture here]
 
 ## Your device id
+The next thing you need is a device id. The script won't automatically create a device in the platform, you'll need to do this manually. To do this, you need to go to the devices tab and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.   
+The device Id can be found in the upper right corner of the details page underneath the label 'Device Id'. Select this value, copy it and paste it in your script between the string quotes in the line depicted below. 
+
+```python
+IOT.DeviceId = "YourDeviceIdHere"
+```
 
 ## define your sensor and actuator
+
+The final step of this how-to is prepare your sensor and actuator. The template sketch uses 1 sensor and 1 actuator. More details on how to change this can be found in the [tutorial](tutorial) and the how-to for [adding new actuators](add-new-actuators).  
+The template sketch uses an actuator connected to digital pin 8 and a sensor connected to analog pin 0. If you want to change this, replace the correct pin numbers in the following lines:
 
 ## Done
 And that's it! you are ready to run your script. Have fun...
