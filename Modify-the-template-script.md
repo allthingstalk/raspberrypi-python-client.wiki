@@ -34,12 +34,24 @@ actuatorPin = 4
 
 Be aware that if you change the actuator and/or sensor to an analog pin that you will also have to change the way that values are read and sent from/to the pins. This happens in the following lines of code:
 ```python
-grovepi.digitalWrite(actuatorPin, 1)
+grovepi.analogWrite(actuatorPin, 1)
 ... 
-grovepi.digitalWrite(actuatorPin, 0)
+grovepi.analogWrite(actuatorPin, 0)
 ...
-if grovepi.analogRead(sensorPin) == 1:
+if grovepi.analogRead(sensorPin) == 50:
 ```
+
+Finally, in this sketch, the sensor and actuator are created automatically.  You probably want to change the name and description for both. Just replace the strings in the following lines:
+```python
+sensorName = "Button" 
+actuatorName = "Diode"
+
+IOT.addAsset(sensorId, sensorName, "your description", False, "bool")
+IOT.addAsset(actuatorId, actuatorName, "your description", True, "bool")
+```
+Note: the names of assets are global so that we can use them in print statements for debugging.  
+Also, if you decided to change the actuator and/or sensor to an analog pin, don't forget to update the data type in the 'AddAsset' function calls.   
+If the pin is digital, you should use 'bool'. If it's analog, you can either use 'int' or 'float'. There's also the option of using 'string' in case you used an lcd-display as actuator.
 
 ## Done
 And that's it! you are ready to run your script. Have fun...
