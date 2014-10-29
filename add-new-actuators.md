@@ -1,5 +1,5 @@
 # add new actuators
-So, how do you extend your sketch so that it can use extra actuators?  Let's do the exercise and add an actuator that sends/receives integer values.
+So, how do you extend your script so that it can use extra actuators?  Let's do the exercise and add an actuator that sends/receives integer values.
 
 ## define the actuator
 
