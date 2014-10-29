@@ -15,7 +15,7 @@ Fill the empty strings with the values that you found on the 'makers' version of
 [insert picture here]
 
 ## Your device id
-The next thing you need is a device id. The script won't automatically create a device in the platform, you'll need to do this manually. To do this, you need to go to the devices tab and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.   
+The next thing you need is a device id. The script won't automatically create a device in the platform, you'll need to do this manually. Just go to the devices tab on the makers version of the iOT site and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.   
 The device Id can be found in the upper right corner of the details page underneath the label 'Device Id'. Select this value, copy it and paste it in your script between the string quotes in the line depicted below. 
 
 ```python
