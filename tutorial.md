@@ -70,7 +70,7 @@ while True:
         sensorPrev = False
     sleep(.3)
 ```
-This is a very basic code example for the main body of the script. It will periodically (every 0.3 seconds) read a digital value from the input pin and send it to the IOT platform.  The main loop waits for 0.3 seconds before sending a new value so that we don't flood the system with too many values. 
+This is a very basic code example for the main body of the script. It will periodically (every 0.3 seconds) read a digital value from the input pin and send it to the IOT platform.  The main loop waits for at least 0.3 seconds before sending a new value so that we don't flood the system with too many values. 
 
 'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the Id of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, primarily because the platform always expects a string, no matter what the actual data type is and this way.
 
