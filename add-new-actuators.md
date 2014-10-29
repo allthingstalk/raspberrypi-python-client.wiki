@@ -4,7 +4,7 @@ So, how do you extend your script so that it can use extra actuators?  Let's do 
 ## define the actuator
 
 First thing to do is add an id for your actuator.  The template script already has 2 assets predefined, so your new actuator will have the id '3'.  
-In this section, we also define the name of the new actuator so that it can be used later on when we create the actuator in the IOT platform and so that we can use it in print statements for debugging.
+In this section, we also define the name of the new actuator so that it can be used later on when we create the actuator in the IOT platform and so that we can use it in print statements for debugging.  
 To do this, put the following lines somewhere at the top of your script:
 ```python
 actuator2Id = "3"
