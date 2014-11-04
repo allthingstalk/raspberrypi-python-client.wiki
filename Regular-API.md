@@ -11,8 +11,8 @@ This function should be in the following format:
 `def on_message(id, value):`
 _parameters:_
 
-1. id: (string) the id of the actuator that receives a new value. This is the global id, as used in the IOT platform. To get the local Id, check the last characters.
-2. value: (string): the value that was sent to the actuator.
+  1. id: (string) the id of the actuator that receives a new value. This is the global id, as used in the IOT platform. To get the local Id, check the last characters.
+  2. value: (string): the value that was sent to the actuator.
 
 ## functions
 `def connect(httpServer="beta.smartliving.io"):`
