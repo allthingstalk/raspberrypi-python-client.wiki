@@ -32,7 +32,7 @@ Follow these steps to quickly get you going:
    4. Run the default demo file:  
 `sudo python ATT_RPI_Shield_Demo.py`
 
-If everything went ok, you should see a change each time you press the button in the SSH session and in the SmartLiving platform. You can turn the LED On/OFF using the widget associated with  the LED asset under your device in the Smartliving platform.
+If everything went ok, you should see some lines appearing in the shell and a change in the SmartLiving platform (on the details page of the asset) each time you press the button. You can turn the LED On/OFF using the widget associated with  the LED asset under your device in the Smartliving platform.
 
 # troubleshooting
 If nothing is happening, you can try the following things:
