@@ -5,7 +5,8 @@ For this how-to, we are going to use the template script called 'ATT_RPI_Shield_
 1. ATT_IOT.py: this is the Smartliving platform library
 2. grovepi.py: too work with your GrovePi shield
 
-There's also a version of the template that works directly with the RPI's pins. That template is called 'ATT_RPI_NoShield_Demo.py'. If you are going to use this version, you'll only need to include the 'ATT_IOT.py' library in your project directory.  
+There's also a version of the template that works directly with the RPI's pins. That template is called 'ATT_RPI_NoShield_Demo.py'. If you are going to use this version, you'll only need to include the 'ATT_IOT.py' library in your project directory.   
+Note: once you are done modifying the template, you will have to copy the directory on your RPI so you can execute it.  
 Now lets open the script: double click on it, which should open your favorite python development environment.
 
 ## Specify your credentials
