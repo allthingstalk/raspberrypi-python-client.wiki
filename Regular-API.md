@@ -15,7 +15,9 @@ _parameters:_
   2. value: (string): the value that was sent to the actuator.
 
 ## functions
-`def connect(httpServer="beta.smartliving.io"):`
+```python
+def connect(httpServer="beta.smartliving.io"):
+```
 
 connect with the http server. This should be the firs call you do before creating any assets.
 
@@ -23,7 +25,9 @@ _parameters:_
 
 1. httpServer: (string) optional, the name of the http server to connect to.
 
-`def addAsset(id, name, description, isActuator, assetType):`
+```python
+def addAsset(id, name, description, isActuator, assetType):
+```
 
 create or update the specified asset. Call this function after calling 'Connect' for each asset that you want to use.
 
@@ -35,7 +39,9 @@ _parameters:_
 4. isActuator: (bool) _True_ if it is possible to send values from the IOT platform to the asset. Use _False_ if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
 5. type: (string) The value type that the asset works with. Possible values can be: 'int', 'double', 'bool', 'dateTime' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx#StringToParse)), 'timeStamp' (for allowed formats, see [here](http://msdn.microsoft.com/en-us/library/se73z7b9%28v=vs.110%29.aspx)), 'string'
 
-`def subscribe(mqttServer = "broker.smartliving.io", port = 1883):`
+```python
+def subscribe(mqttServer = "broker.smartliving.io", port = 1883):
+```
 
 Sets up everything for the pub-sub client: create the connection, provide the credentials and register for any possible incoming data.
 
@@ -44,7 +50,9 @@ _parameters:_
 1. mqttServer : (string) Optional, the name of the server to connect to.
 2. port: (int) Optional, the port number of the server to connect to.
 
-`def send(value, assetId):`
+```python
+def send(value, assetId):
+```
 
 send a data value to the cloud server for the asset with the specified id as provided by the IOT platform.
 
