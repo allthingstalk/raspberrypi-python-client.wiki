@@ -8,7 +8,7 @@ It provides function that enable you to create assets and send values to the IOT
 3. ClientKey: the key that accompanies your account. It is used as a security token for http calls.
 4. on_message: the callback function that will be called whenever data is sent from the IOT platform to one of the assets on your device.  
 This function should be in the following format:  
-`def on_message(id, value):`
+`def on_message(id, value):`  
 _parameters:_
 
   1. id: (string) the id of the actuator that receives a new value. This is the global id, as used in the IOT platform. To get the local Id, check the last characters.
