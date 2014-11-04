@@ -1,6 +1,11 @@
 ## download the template
 The first thing to do is get all the code from the github library. You can download it from [here](https://github.com/allthingstalk/gif_python/archive/master.zip). Copy the contents of the zip into your python development directory.  
-For this how-to, we are going to use the template script called 'ATT_RPI_Shield_Demo.py', so make a copy of the file and rename it to your new project. This version of the template works with the [grove shield](http://www.dexterindustries.com/GrovePi/) which allows you to easily connect sensors and actuators. There's also a version of the template that works directly with the RPI's pins. That template is called 'ATT_RPI_NoShield_Demo.py'.   
+For this how-to, we are going to use the template script called 'ATT_RPI_Shield_Demo.py', so make a copy of the file and rename it to your new project. This version of the template works with the [grove shield](http://www.dexterindustries.com/GrovePi/) which allows you to easily connect sensors and actuators.  Other files that should be included in your project directory:
+
+1. ATT_IOT.py: this is the Smartliving platform library
+2. grovepi.py: too work with your GrovePi shield
+
+There's also a version of the template that works directly with the RPI's pins. That template is called 'ATT_RPI_NoShield_Demo.py'. If you are going to use this version, you'll only need to include the 'ATT_IOT.py' library in your project directory.  
 Now lets open the script: double click on it, which should open your favorite python development environment.
 
 ## Specify your credentials
