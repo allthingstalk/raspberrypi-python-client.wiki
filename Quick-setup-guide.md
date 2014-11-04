@@ -2,7 +2,7 @@
 Connecting a Pi with a GrovePi shield to SmartLiving in about 10 steps.
 
 
-Follow these steps to get you quickly going:
+Follow these steps to quickly get you going:
 
 1. Install the latest [RASPBIAN Wheezy]( http://www.raspberrypi.org/downloads/) version. Instruction on how to install the image on an SD card can be found here: http://www.raspberrypi.org/documentation/installation/installing-images/README.md
 2. Log in on your RPI using the console via SSH
