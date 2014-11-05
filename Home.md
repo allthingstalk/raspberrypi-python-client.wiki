@@ -20,5 +20,6 @@ These pages contain the API documentation. They can be useful as a reference gui
 -->
 
 # GrovePi API
-For all the functions that you can use to work with the GrovePi, check out [Dexter industries API reference](http://www.dexterindustries.com/GrovePi/engineering/python-library-documentation/).
+For all the functions that you can use to work with the GrovePi, check out [Dexter industries API reference](http://www.dexterindustries.com/GrovePi/engineering/python-library-documentation/).  
+There's also an overview available about all [the pins on the GrovePi](http://www.dexterindustries.com/GrovePi/engineering/port-description/).
 
