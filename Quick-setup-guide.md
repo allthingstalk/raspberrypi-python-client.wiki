@@ -1,5 +1,5 @@
 # Quick Start with Raspberry Pi, Grove Pi & SmartLiving
-Connecting a Pi with a GrovePi shield to SmartLiving in about 10 steps.
+Connecting a Pi with a GrovePi shield to SmartLiving in 4 steps.
 
 
 Follow these steps to quickly get you going:
