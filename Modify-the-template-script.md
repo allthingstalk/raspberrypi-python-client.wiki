@@ -18,7 +18,7 @@ IOT.ClientKey = "YourClientKeyHere"
 ```
 Fill the empty strings with the values that you found on the 'makers' version of the IOT website. These values can be found in your account details. Alternatively, they are also depicted in the details page of every device.  
 
-![device clientId & clientKey](https://drive.google.com/file/d/0B08F4BLrRH5xWDYyV2FYbjNBUVE/view?usp=sharing)
+![device clientId & clientKey](https://docs.google.com/drawings/d/1xZaVOlV-Cvgnqu_XvvBohJc-IQEZXWoT0piLRAX5Xi8/pub?w=225&h=269)
 
 ## Your device id
 The next thing you need is a device id. The script won't automatically create a device in the platform, you'll need to do this manually. Just go to the devices tab on the makers version of the IOT site and press on the button labeled 'Create'. Provide a name and optional description for the device and again press 'Create'.   This will bring you on the details page of the newly created device.   
