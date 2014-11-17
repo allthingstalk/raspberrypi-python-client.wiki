@@ -8,7 +8,7 @@ This tutorial doesn't include anything about how you should set up your pins. Th
 Lets start with setting up the connection with the IOT platform. Here are the relevant bits of code:
 
 ```python
-import ATT_IOT as IOT             #provide cloud support
+import allthingstalk_arduino_standard_lib as IOT             #provide cloud support
 ...
 IOT.connect()
 #create the assets
