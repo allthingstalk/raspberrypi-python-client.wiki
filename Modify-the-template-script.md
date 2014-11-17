@@ -1,11 +1,11 @@
 ## download the template
-The first thing to do is get all the code from the github library. You can download it from [here](https://github.com/allthingstalk/gif_python/archive/master.zip). Copy the contents of the zip into your python development directory.  
-For this how-to, we are going to use the template script called 'ATT_RPI_Shield_Demo.py', so make a copy of the file and rename it to your new project. This version of the template works with the [grove shield](http://www.dexterindustries.com/GrovePi/) which allows you to easily connect sensors and actuators.  Other files that should be included in your project directory:
+The first thing to do is get all the code from the github library. You can download it from [here](https://github.com/allthingstalk/raspberrypi-python-client/archive/master.zip). Copy the contents of the zip into your python development directory.  
+For this how-to, we are going to use the template script called 'Shield_Demo.py', so make a copy of the file and rename it to your new project. This version of the template works with the [grove shield](http://www.dexterindustries.com/GrovePi/) which allows you to easily connect sensors and actuators.  Other files that should be included in your project directory:
 
-1. ATT_IOT.py: this is the Smartliving platform library
+1. allthingstalk_arduino_standard_lib.py: this is the Smartliving platform library
 2. grovepi.py: too work with your GrovePi shield
 
-There's also a version of the template that works directly on the RPI pins. This template is called 'ATT_RPI_NoShield_Demo.py'. If you are going to use that version, you'll only need to include the 'ATT_IOT.py' library in your project directory.   
+There's also a version of the template that works directly on the RPI pins. This template is called 'NoShield_Demo.py'. If you are going to use that version, you'll only need to include the 'allthingstalk_arduino_standard_lib.py' library in your project directory.   
 Note: once you are done modifying the template, you will have to copy the directory on your RPI so you can execute it.  
 Now lets open the script: double click on it, which should open your favorite python development environment.
 
