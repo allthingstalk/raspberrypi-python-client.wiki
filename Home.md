@@ -1,4 +1,4 @@
-Welcome to the gif_python wiki!
+Welcome to the raspberrypi-python-client wiki!
 
 # how-to's
 You can use these short how-to's that explain the basic steps to get you started.
