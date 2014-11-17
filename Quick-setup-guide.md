@@ -8,9 +8,9 @@ Follow these steps to quickly get you going:
 2. Log in on your RPI using the console via SSH
 3. Install all prerequisites for the Smartliving environment and the GrovePi:
    1. in SSH, from the pi home directory, get the code:   
-`git clone https://github.com/allthingstalk/gif_python`
-   2. go to the directory gif_python:   
-`cd gif_python`
+`git clone https://github.com/allthingstalk/raspberrypi-python-client`
+   2. go to the directory raspberrypi-python-client:   
+`cd raspberrypi-python-client`
    3. setup the GrovePi shield:  
 `sudo bash setupGrovePi.sh`
    4. the RPI will now restart.
@@ -22,15 +22,15 @@ Follow these steps to quickly get you going:
       4. Provide a name and description
       5. Find the DeviceId, ClientId and CLientKey on the details page of the newly created device. You'll need them in the next step.
    2. Modify the demo App
-      1. Go back to SSH and from the home directory go to the gif_python directory:  
-`cd gif_python`
+      1. Go back to SSH and from the home directory go to the raspberrypi-python-client directory:  
+`cd raspberrypi-python-client`
       2. edit the default demo file:  
-`sudo nano ATT_RPI_Shield_Demo.py`
+`sudo nano Shield_Demo.py`
       3. Insert your DeviceId, ClientID and ClientKey
       4. Save the document: press Ctrl+X
    3. Connect a push button on D2 and a LED on D4
    4. Run the default demo file:  
-`sudo python ATT_RPI_Shield_Demo.py`
+`sudo python Shield_Demo.py`
 
 If everything went ok, you should see some lines appearing in the shell and a change in the SmartLiving platform (on the details page of the asset) each time you press the button. You can turn the LED On/OFF using the widget associated with  the LED asset under your device in the Smartliving platform.
 
@@ -48,7 +48,7 @@ sudo apt-get -y install python-pip
 You can run the the 'blinking-LED' demo included with the Grove library to verify that shield is working as expected. It uses a LED connected to the same pin as the SmartLiving demo, so you can leave the hardware in the same place.  To start this demo:
 
 1. go to the directory that contains the demo, so from the home directory, do:   
-`cd gif_python/GrovePi/Software/Python`
+`cd raspberrypi-python-client/GrovePi/Software/Python`
 2. run the demo:
 `sudo python ./grovepi_blink.py`  (In some versions of the library, the demo is called 'grove_led.py')
 3. Press Ctrl+C to stop the demo
