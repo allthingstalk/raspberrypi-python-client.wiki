@@ -29,21 +29,21 @@ Next up: we need to create all the assets (actuators/sensors) that are used on o
 
 ```python
 sensorName = "Button"            					
-sensorId = "1"    
+sensorPin = 2    
 
 actuatorName = "Diode"
-actuatorId = "2"
+actuatorPin = 4
 
 IOT.conIOT.connect()
-IOT.addAsset(sensorId, sensorName, "Push button", False, "bool")
-IOT.addAsset(actuatorId, actuatorName, "Light Emitting Diode", True, "bool")
+IOT.addAsset(sensorPin, sensorName, "Push button", False, "bool")
+IOT.addAsset(actuatorPin, actuatorName, "Light Emitting Diode", True, "bool")
 IOT.subscribe()  
 ```
-In the top section of this snippet, the asset id's and their names are first declared. These are globals so that they can be used in other parts of the script besides creating the assets (sensors and actuators). Make certain that you select id's for your assets that are unique within your script. Usually, you start at '1' and increment for each asset.   
+In the top section of this snippet, the asset pin numbers and their names are first declared. These are globals so that they can be used in other parts of the script besides creating the assets (sensors and actuators). The pin number is also used to uniquely identify each asset in the cloud platform (it's an id). In this example, we use the actual pin numbers as used on the device for an identifier, but this doesn't have to be the case. You can use other numbers as identifiers, as long as they are unique within your script. This can be useful, for instance to hook up multiple i2c sensors/actuators on the same pin.    
 To make the assets available in the IOT platform, you call 'IOT.AddAsset'. This will either create the asset or update it. So every time you call this function, any previous asset information in the IOT platform will be overwritten.   
 Parameters for AddAsset are: 
 
-1. the local id of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
+1. the pin number of the asset. This value should be unique within your script for each asset. The id of the device will be prepended to this value in order to make the id unique in the platform.
 2. the name of the asset. This is a string.
 3. a description for the asset, also a string.
 4. True: the asset is an actuator (it can both send and receive values to/from the IOT platform). False: the asset is a sensor (it can only send values to the IOT platform).
@@ -62,17 +62,17 @@ while True:
     if grovepi.digitalRead(sensorPin) == 1:
         if sensorPrev == False:
             print(sensorName + " activated")
-            IOT.send("true", sensorId)
+            IOT.send("true", sensorPin)
             sensorPrev = True
     elif sensorPrev == True:
         print(sensorName + " deactivated")
-        IOT.send("false", sensorId)
+        IOT.send("false", sensorPin)
         sensorPrev = False
     sleep(.3)
 ```
 This is a very basic code example for the main body of the script. It will periodically (every 0.3 seconds) read a digital value from the input pin and send it to the IOT platform.  The main loop waits for at least 0.3 seconds before sending a new value so that we don't flood the system with too many values. 
 
-'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the Id of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, primarily because the platform always expects a string, no matter what the actual data type of the value is.
+'Device.Send' is the function responsible for sending the value to the IOT platform. It takes 2 parameters: the value that needs to be sent, as a string and the pin number of the asset for which we are sending a value.  This can be a sensor or an actuator. Why send the value as a string? Well, primarily because the platform always expects a string, no matter what the actual data type of the value is.
 
 The variable 'sensorPrev' is used to make certain that we only send a value to the IOT platform whenever the pin has actually changed. If we don't use that extra variable, then we would send a new value every time that the loop executes. Although that is possible and sometimes even desirable (a continuous temperature reading for instance), in this case, we don't want that. Hence the extra filter.
 
@@ -81,14 +81,14 @@ The variable 'sensorPrev' is used to make certain that we only send a value to t
 ```python
 #callback: handles values sent from the cloudapp to the device
 def on_message(id, value):
-    if id.endswith(actuatorId) == True:
+    if id.endswith(str(actuatorPin)) == True:
         value = value.lower()                        	#make certain that the value is in lower case, for 'True' vs 'true'
         if value == "true":
             grovepi.digitalWrite(actuatorPin, 1)
-            IOT.send("true", actuatorId)                #provide feedback to the cloud that the operation was succesful
+            IOT.send("true", actuatorPin)                #provide feedback to the cloud that the operation was succesful
         elif value == "false":
             grovepi.digitalWrite(actuatorPin, 0)
-            IOT.send("false", actuatorId)               #provide feedback to the cloud that the operation was succesful
+            IOT.send("false", actuatorPin)               #provide feedback to the cloud that the operation was succesful
         else:
             print("unknown value: " + value)
     else:
@@ -97,6 +97,6 @@ IOT.on_message = on_message
 ```
 In order to receive data from the IOT platform, we use a callback function. This has to be attached to the module by assigning a function to the global variable 'IOT.on_message' as is done in the very last line of the code snippet above.
 
-The callback function itself will check if the id of the topic ends with one of the actuator id's that your device supports. If this is the case, the value is converted into something that can be understood by the pin and is then sent to it.  In the example above, the actuator is a boolean, so we need to send either 1 or 0 to the pin. But the IOT platform will always send over a string value. To convert this to 1 or 0, the 'if' statement is used to check the content of the received value.  As it's always possible to get 'True', 'TRUE' or 'true', we first convert to value to lower case, which is easier to compare against.
+The callback function itself will check if the id of the topic ends with one of the actuator pin numbers that your device supports. If this is the case, the value is converted into something that can be understood by the pin and is then sent to it.  In the example above, the actuator is a boolean, so we need to send either 1 or 0 to the pin. But the IOT platform will always send over a string value. To convert this to 1 or 0, the 'if' statement is used to check the content of the received value.  As it's always possible to get 'True', 'TRUE' or 'true', we first convert to value to lower case, which is easier to compare against.
 
 After the value is written to the pin, we also want to let the IOT platform know that the value was correctly processed. Which is done by calling 'IOT.send'. This step is strictly speaking not required, but it improves the functionality of your device by providing feedback. This way, you can check the current value of the actuator from anywhere.
