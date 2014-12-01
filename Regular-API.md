@@ -33,7 +33,7 @@ create or update the specified asset. Call this function after calling 'Connect'
 
 _parameters:_
 
-1. id: (string) the local id of the asset. For instance '1', or '2'. Each asset should have a unique id within your script.
+1. id: (int) the local id of the asset, usually the pin number, but it can be an arbitrary value. Each asset should have a unique id within your script.
 2. name: (string) the name that the asset should have. This is a free form string.
 3. description: (string) a possible description of the asset.
 4. isActuator: (bool) _True_ if it is possible to send values from the IOT platform to the asset. Use _False_ if it can only measure values and send them to the cloud. Note: actuators can also send values from the device to the IOT platform.
@@ -59,4 +59,4 @@ send a data value to the cloud server for the asset with the specified id as pro
 _parameters:_
 
 1. value: (string) the value to send in the form of a string. So a boolean is sent as 'true' or 'false', an integer can be sent as '1' and a fload as '1.1'.
-2. assetId: (string) the id of the asset to send the value to. This is the local id that you used while creating/updating the asset through the function 'AddAsset' Ex: '1'.
+2. assetId: (int) the id of the asset to send the value to, usually the pin number. This is the local id that you used while creating/updating the asset through the function 'AddAsset' Ex: 1.
