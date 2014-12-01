@@ -52,8 +52,8 @@ Finally, in this sketch, the sensor and actuator are created automatically.  You
 sensorName = "Button" 
 actuatorName = "Diode"
 
-IOT.addAsset(sensorId, sensorName, "your description", False, "bool")
-IOT.addAsset(actuatorId, actuatorName, "your description", True, "bool")
+IOT.addAsset(sensorPin, sensorName, "your description", False, "bool")
+IOT.addAsset(actuatorPin, actuatorName, "your description", True, "bool")
 ```
 Note: the names of assets are global so that we can use them in print statements for debugging.  
 Also, if you decided to change the actuator and/or sensor to an analog pin, don't forget to update the data type in the 'AddAsset' function calls.   
