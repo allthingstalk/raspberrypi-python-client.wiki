@@ -22,7 +22,7 @@ This uses analog pin nr 1. Of course, you are free to choose whichever pin you w
 
 Adding the new actuator to the IOT platform is very easy, just add the following line to your script (after the call to 'IOT.connect'):
 ```python
-IOT.addAsset(actuator2Pin, actuator2Name, "your device description", True, "int")
+IOT.addAsset(actuator2Pin, actuator2Name, "your device description", True, "integer")
 ```
 The parameters to the call are this:
 
@@ -30,7 +30,7 @@ The parameters to the call are this:
 2. the name of the actuator. This can be any free form text.
 3. a description for the actuator. This can again be any free form text.
 4. the boolean value 'true', to indicate that the asset is an actuator.
-5. the data type that the actuator expects/produces.  As we are creating an analog actuator, we use the value 'int'. We could also have used a 'double'.
+5. the data type that the actuator expects/produces.  As we are creating an analog actuator, we use the value 'integer'. We could also have used a 'double'.
 
 ## extend the callback function
 
