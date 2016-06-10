@@ -1,1 +1,1 @@
-For more info, see our [docs site](http://www.docs.smartliving.io).
+For more info, see our [docs site](http://docs.smartliving.io).
